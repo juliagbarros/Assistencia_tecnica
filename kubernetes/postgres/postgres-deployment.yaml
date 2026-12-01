@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+spec:
+  template:
+    metadata:
+      name: pod-postgres
+      labels:
+        app: pod-postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        ports:
+        - containerPort: 5432
+        envFrom:
+          - configMapRef:
+              name: cfgmap-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pod-postgres
