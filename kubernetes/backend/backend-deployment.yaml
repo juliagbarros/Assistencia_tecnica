@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  template:
+    metadata:
+      name: pod-backend
+      labels:
+        app: pod-backend
+    spec:
+      containers:
+      - name: backend
+        image: assistencia_tecnica-backend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+          - containerPort: 8080
+
+        env:
+          - name: SPRING_DATASOURCE_URL
+            value: jdbc:postgresql://svc-pod-postgres:5432/assistencia
+          - name: SPRING_DATASOURCE_USERNAME
+            valueFrom:
+              configMapKeyRef:
+                name: cfgmap-postgres
+                key: POSTGRES_USER
+          - name: SPRING_DATASOURCE_PASSWORD
+            valueFrom:
+              configMapKeyRef:
+                name: cfgmap-postgres
+                key:  POSTGRES_PASSWORD
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pod-backend   

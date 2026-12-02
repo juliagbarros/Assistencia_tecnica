@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  template:
+    metadata:
+      name: pod-frontend
+      labels:
+        app: pod-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: assistencia_tecnica-angular:latest
+        
+        ports: 
+        - containerPort: 4200
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pod-frontend
+      
